@@ -1,55 +1,57 @@
-@extends('layouts.app') {{-- <-- Ini kuncinya! Dia pake layout induk --}}
-
-@section('content')
-
-    {{-- Hero Section --}}
+@extends('layouts.app') {{-- <-- Ini kuncinya! Dia pake layout induk --}} @section('content') {{-- Hero Section --}}
     <section class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <h2 class="hero-title">Arsipkan & Review <span class="highlight">Webtoon</span> Favoritmu</h2>
-                <p class="hero-description">Simpan, catat, dan bagikan pengalaman membaca webtoon kamu. ToonA adalah
-                    platform untuk para pencinta webtoon.</p>
-                <div class="hero-buttons">
-                    <a href="{{ route('webtoons.index') }}" class="btn-primary">Mulai Eksplorasi</a>
-                    <a href="#" class="btn-secondary">Lihat Koleksi</a>
-                </div>
+    <div class="container">
+        <div class="hero-content">
+            <h2 class="hero-title">Arsipkan & Review <span class="highlight">Webtoon</span> Favoritmu</h2>
+            <p class="hero-description">Simpan, catat, dan bagikan pengalaman membaca webtoon kamu. ToonA adalah
+                platform untuk para pencinta webtoon.</p>
+            <div class="hero-buttons">
+                <a href="{{ route('webtoons.index') }}" class="btn-primary">Mulai Eksplorasi</a>
+                <a href="#" class="btn-secondary">Lihat Koleksi</a>
             </div>
-            <div class="hero-image">
-                <div class="card-stack" id="cardStack">
-                    <div class="webtoon-card card-1" data-position="front">
-                        <div class="card-body">
-                            {{-- Ganti gambar sesuai aset kamu --}}
-                            @if(file_exists(public_path('images/gambar1.JPEG')))
-                                <img src="{{ asset('images/gambar1.JPEG') }}" alt="Webtoon 1">
-                            @else
-                                <div style="height: 100%; background: #ddd; display: flex; align-items: center; justify-content: center;">📖</div>
-                            @endif
-                            <h5>Omniscient Reader</h5>
-                        </div>
+        </div>
+        <div class="hero-image">
+            <div class="card-stack" id="cardStack">
+                <div class="webtoon-card card-1" data-position="front">
+                    <div class="card-body">
+                        {{-- Ganti gambar sesuai aset kamu --}}
+                        @if(file_exists(public_path('images/gambar1.png')))
+                            <img src="{{ asset('images/gambar1.png') }}" alt="Webtoon 1">
+                        @else
+                            <div
+                                style="height: 100%; background: #ddd; display: flex; align-items: center; justify-content: center;">
+                                📖</div>
+                        @endif
+                        <h5>Omniscient Reader</h5>
                     </div>
-                    <div class="webtoon-card card-2" data-position="left">
-                        <div class="card-body">
-                             @if(file_exists(public_path('images/gambar2.JPG')))
-                                <img src="{{ asset('images/gambar2.JPG') }}" alt="Webtoon 2">
-                            @else
-                                <div style="height: 100%; background: #ccc; display: flex; align-items: center; justify-content: center;">📖</div>
-                            @endif
-                            <h5>Lookism</h5>
-                        </div>
+                </div>
+                <div class="webtoon-card card-2" data-position="left">
+                    <div class="card-body">
+                        @if(file_exists(public_path('images/gambar2.png')))
+                            <img src="{{ asset('images/gambar2.png') }}" alt="Webtoon 2">
+                        @else
+                            <div
+                                style="height: 100%; background: #ccc; display: flex; align-items: center; justify-content: center;">
+                                📖</div>
+                        @endif
+                        <h5>Lookism</h5>
                     </div>
-                    <div class="webtoon-card card-3" data-position="right">
-                        <div class="card-body">
-                             @if(file_exists(public_path('images/gambar3.png')))
-                                <img src="{{ asset('images/gambar3.png') }}" alt="Webtoon 3">
-                            @else
-                                <div style="height: 100%; background: #bbb; display: flex; align-items: center; justify-content: center;">📖</div>
-                            @endif
-                            <h5>Solo Leveling</h5>
-                        </div>
+                </div>
+                <div class="webtoon-card card-3" data-position="right">
+                    <div class="card-body">
+                        @if(file_exists(public_path('images/gambar3.png')))
+                            <img src="{{ asset('images/gambar3.png') }}" alt="Webtoon 3">
+                        @else
+                            <div
+                                style="height: 100%; background: #bbb; display: flex; align-items: center; justify-content: center;">
+                                📖</div>
+                        @endif
+                        <h5>Solo Leveling</h5>
                     </div>
                 </div>
             </div>
         </div>
+    </div>
     </section>
 
     {{-- Features Section --}}
@@ -69,7 +71,9 @@
                 <div class="feature-card">
                     <div class="feature-icon" style="background-color: #FCB53B;">
                         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FAF8F3" stroke-width="2">
-                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                            <polygon
+                                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                            </polygon>
                         </svg>
                     </div>
                     <h4>Tulis Review</h4>
@@ -95,16 +99,17 @@
             <div class="cta-content">
                 <h3>Siap Memulai Perjalanan Webtoon-mu?</h3>
                 <p>Bergabung dengan ToonA sekarang dan nikmati pengalaman membaca yang lebih terorganisir</p>
-                <a href="{{ route('register') }}" class="btn-primary" style="background: white; color: var(--olive);">Daftar Gratis</a>
+                <a href="{{ route('register') }}" class="btn-primary"
+                    style="background: white; color: var(--olive);">Daftar Gratis</a>
             </div>
         </div>
     </section>
 
     {{-- Script Animasi Hero --}}
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             const cardStack = document.getElementById('cardStack');
-            if(cardStack) {
+            if (cardStack) {
                 const cards = cardStack.querySelectorAll('.webtoon-card');
                 cardStack.addEventListener('click', () => {
                     cards.forEach(card => {
